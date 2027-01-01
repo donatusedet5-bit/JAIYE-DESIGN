@@ -139,8 +139,8 @@
       const r0 = w.getBoundingClientRect(), r = { left: r0.left / k, top: r0.top / k, width: r0.width / k, height: r0.height / k };
       const hl = hr.left / k, htop = hr.top / k;
       const fs = parseFloat(getComputedStyle(w).fontSize) || 48;
-      const padX = fs * 0.08, ht = fs * 0.86, x = r.left - hl - padX, wd = r.width + padX * 2;
-      const y = r.top - htop + (r.height - ht) / 2 + fs * 0.03;
+      const padX = fs * 0.08, cap = fs * 0.86, ht = cap + (/[gjpqy]/.test(w.textContent) ? fs * 0.17 : 0), x = r.left - hl - padX, wd = r.width + padX * 2;
+      const y = r.top - htop + (r.height - cap) / 2 + fs * 0.03;
       s.style.cssText = `left:${x}px;top:${y}px;width:${wd}px;height:${ht}px`;
       const em = $('em', s);
       if (em && !em.querySelector('.ch')) em.textContent = `${Math.round(wd)} × ${Math.round(ht)}`;

@@ -884,7 +884,7 @@ body.home.t-dark .ds-selbox, body.home.t-dark .ds-selbox s { --navy: #6F86D6; }
 @media (prefers-reduced-motion: reduce) { .pn-i img { transition: none; } .pnext:hover .pn-i img { transform: none; } }
 
 /* ---------- home, Jan 2027: work first ---------- */
-body.home main.col { padding-top: 64px; } body.home .hero { margin-top: 52px; } body.home .hero .sub { margin-top: 36px; } body.home #work { margin-top: 64px; }
+body.home main.col { padding-top: 64px; } body.home .hero { margin-top: 52px; } body.home .hero .sub { margin-top: 42px; } body.home #work { margin-top: 64px; }
 .wgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--g); }
 body.home .wgrid .card { width: auto; }
 .site .pic { aspect-ratio: 4 / 3; }
@@ -903,7 +903,7 @@ body.home { --col: 1120px; --g: 20px; --r: 6px; }
   body.home main.col { padding-top: 40px; }
   body.home .hero { margin-top: 60px; }
   body.home .hero h1 { font-size: clamp(60px, 7.2vw, 100px); line-height: .98; letter-spacing: -.045em; }
-  body.home .hero .sub { font-size: 20px; line-height: 1.5; max-width: 34em; margin-top: 44px; }
+  body.home .hero .sub { font-size: 20px; line-height: 1.5; max-width: 34em; margin-top: 58px; }
   body.home #work { margin-top: 64px; }
   body.home .lbl { margin-bottom: 26px; align-items: baseline; }
   body.home .lbl h2 { font-size: 30px; font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
