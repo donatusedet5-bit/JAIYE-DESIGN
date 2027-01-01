@@ -893,3 +893,5 @@ body.home .wgrid .card { width: auto; }
 @media (hover: none) { #websites .lbl .meta { visibility: hidden; } }
 @media (max-width: 640px) { .wgrid { grid-template-columns: minmax(0, 1fr); gap: 28px; } body.home .hero { margin-top: 36px; } body.home #work { margin-top: 48px; } .nav { gap: 14px !important; } }
 @media (prefers-reduced-motion: reduce) { .card.site .pic img, .card.site:is(:hover, :focus-visible) .pic img { transition: none; } .card.site:is(:hover, :focus-visible) .pic img { object-position: 50% 0; } }
+
+body.home .pmore { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
