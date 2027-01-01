@@ -2,8 +2,50 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/work", "destination": "/#work", "permanent": false },
-    { "source": "/motion", "destination": "/#motion", "permanent": false },
-    { "source": "/about", "destination": "/", "permanent": false }
+    {
+      "source": "/work",
+      "destination": "/#work",
+      "permanent": false
+    },
+    {
+      "source": "/motion",
+      "destination": "/#motion",
+      "permanent": false
+    },
+    {
+      "source": "/about",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/oro",
+      "destination": "/#work",
+      "permanent": false
+    },
+    {
+      "source": "/work/terra",
+      "destination": "/#work",
+      "permanent": false
+    },
+    {
+      "source": "/work/moko",
+      "destination": "/#work",
+      "permanent": false
+    },
+    {
+      "source": "/work/mira",
+      "destination": "/#work",
+      "permanent": false
+    },
+    {
+      "source": "/work/axis",
+      "destination": "/#work",
+      "permanent": false
+    },
+    {
+      "source": "/work/daticks",
+      "destination": "/#work",
+      "permanent": false
+    }
   ]
 }
