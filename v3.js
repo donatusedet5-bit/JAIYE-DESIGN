@@ -169,7 +169,7 @@
     range.addEventListener('input', () => { stop(); set(+range.value); });
     el.addEventListener('pointerdown', (e) => {
       if (e.button) return;
-      stop(); down = { x: e.clientX, moved: false, knob: !!e.target.closest('.cmp-knob') };
+      stop(); el.classList.add('used'); down = { x: e.clientX, moved: false, knob: !!e.target.closest('.cmp-knob') };
       el.setPointerCapture(e.pointerId);
     });
     el.addEventListener('pointermove', (e) => {
