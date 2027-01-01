@@ -9,7 +9,7 @@
     },
     {
       "source": "/motion",
-      "destination": "/#motion",
+      "destination": "/#games",
       "permanent": false
     },
     {
@@ -45,6 +45,11 @@
     {
       "source": "/work/daticks",
       "destination": "/#work",
+      "permanent": false
+    },
+    {
+      "source": "/systems",
+      "destination": "/#systems",
       "permanent": false
     }
   ]
