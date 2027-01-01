@@ -154,6 +154,58 @@
     if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', place);
   }
 
+  /* ---------- old / new cover: drag or swipe sideways, tap to open the project ---------- */
+  $$('.cmp').forEach((el) => {
+    const range = $('input', el), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let raf = 0, touched = false, down = null;
+    const set = (v) => {
+      v = Math.max(0, Math.min(100, v));
+      el.style.setProperty('--p', v + '%');
+      el.classList.toggle('no-old', v < 9); el.classList.toggle('no-new', v > 91);
+      range.value = v;
+    };
+    const stop = () => { touched = true; cancelAnimationFrame(raf); };
+    const at = (e) => { const r = el.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
+    range.addEventListener('input', () => { stop(); set(+range.value); });
+    el.addEventListener('pointerdown', (e) => {
+      if (e.button) return;
+      stop(); down = { x: e.clientX, moved: false, knob: !!e.target.closest('.cmp-knob') };
+      el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      if (!down.moved && Math.abs(e.clientX - down.x) < 5) return;
+      down.moved = true; el.classList.add('drag'); set(at(e));
+    });
+    const end = (e) => {
+      if (!down) return;
+      const d = down; down = null; el.classList.remove('drag');
+      if (e.type !== 'pointerup' || d.moved || d.knob) return;
+      if (e.ctrlKey || e.metaKey) open(el.dataset.href, '_blank'); else location.href = el.dataset.href;
+    };
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+    if (still || !window.IntersectionObserver) return;
+    // the first time it is properly in view: start on the old site, sweep across to the new one
+    set(100);
+    const io = new IntersectionObserver((es) => {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      const go = (t0) => {
+        if (touched) return;
+        if (document.querySelector('.loader')) { raf = requestAnimationFrame(go); return; }
+        const s0 = t0 + 700, step = (t) => {
+          if (touched) return;
+          const k = Math.max(0, Math.min(1, (t - s0) / 2000)), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+          set(100 - 60 * e);
+          if (k < 1) raf = requestAnimationFrame(step);
+        };
+        raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(go);
+    }, { threshold: .45 });
+    io.observe(el);
+  });
+
   /* ---------- Lagos local time ---------- */
   const clocks = $$('[data-clock]');
   if (clocks.length) {
