@@ -7,28 +7,36 @@
   // A fresh visit = not arriving from another page of this site.
   let internal = false;
   try { internal = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+  try { if (sessionStorage.getItem('greeted')) internal = true; sessionStorage.setItem('greeted', '1'); } catch (e) {}
   const V3 = window.V3 = { reduce, fresh: !internal, ready: false };
   const fireReady = () => { V3.ready = true; document.dispatchEvent(new CustomEvent('v3:ready')); };
 
   /* ---------- greeting preloader (home, every fresh visit) ---------- */
   const loader = $('.loader');
   if (loader && V3.fresh) {
-    const words = ['Hello', 'Bawo ni', 'Kedu', 'Sannu', 'Bonjour', 'Hola', 'Ciao', 'Olá', 'Hallo', 'Hej', 'Namaste', 'Konnichiwa', 'Annyeong', 'Nǐ hǎo', 'Marhaba', 'Jambo', 'Akwaaba', 'Sawubona', 'Shalom', 'Merhaba', 'Privet', 'Salut'];
+    const words = ['Hello', 'Bawo ni', 'Bonjour', 'Hola'];
     const out = $('p', loader); let i = 0;
     const tick = () => {
       out.textContent = words[i++];
-      if (i < words.length) setTimeout(tick, i === 1 ? 700 : 110);
+      if (i < words.length) setTimeout(tick, i === 1 ? 360 : 130);
       else setTimeout(() => {
         // "reduce motion" gets a fade at the end instead of the slide
         if (reduce) { loader.style.transition = 'opacity .5s'; loader.style.opacity = '0'; } else loader.classList.add('out');
         setTimeout(fireReady, reduce ? 300 : 380);
         setTimeout(() => loader.remove(), 1000);
-      }, 260);
+      }, 160);
     };
     tick();
   } else {
     if (loader) loader.remove();
     queueMicrotask(fireReady);
+  }
+
+  /* ---------- websites: on touch screens the page in view scrolls by itself ---------- */
+  const sites = $$('.site');
+  if (sites.length && !reduce && matchMedia('(hover: none)').matches) {
+    const so = new IntersectionObserver((en) => en.forEach((e) => e.target.classList.toggle('go', e.isIntersecting)), { rootMargin: '-25% 0px -25% 0px', threshold: .6 });
+    sites.forEach((s) => so.observe(s));
   }
 
   /* ---------- selected work rail ---------- */

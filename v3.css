@@ -124,7 +124,7 @@ section { margin-top: var(--gap); }
 .lb p { position: absolute; left: 24px; bottom: 18px; margin: 0; color: #fff; font-size: 14px; }
 
 /* ---------- greeting preloader ---------- */
-.loader { position: fixed; inset: 0; z-index: 90; background: var(--ink); color: #fff; display: grid; place-items: center; transition: transform .8s cubic-bezier(.76,0,.24,1); }
+.loader { position: fixed; inset: 0; z-index: 90; background: var(--ink); color: #fff; display: grid; place-items: center; transition: transform .5s cubic-bezier(.76,0,.24,1); }
 .loader p { margin: 0; font-size: clamp(36px, 6vw, 64px); font-weight: 500; letter-spacing: -.02em; display: flex; align-items: center; gap: 16px; }
 .loader p::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #fff; }
 .loader.out { transform: translateY(-100%); }
@@ -882,3 +882,14 @@ body.home.t-dark .ds-selbox, body.home.t-dark .ds-selbox s { --navy: #6F86D6; }
   .pnext { margin-top: 80px; gap: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { .pn-i img { transition: none; } .pnext:hover .pn-i img { transform: none; } }
+
+/* ---------- home, Jan 2027: work first ---------- */
+body.home main.col { padding-top: 64px; } body.home .hero { margin-top: 52px; } body.home .hero .sub { margin-top: 36px; } body.home #work { margin-top: 64px; }
+.wgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--g); }
+body.home .wgrid .card { width: auto; }
+.site .pic { aspect-ratio: 4 / 3; }
+.card.site .pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform: none; transition: object-position 1.2s ease; }
+.card.site:is(:hover, :focus-visible, .go) .pic img { object-position: 50% 100%; transition: object-position 7s cubic-bezier(.35,0,.65,1); }
+@media (hover: none) { #websites .lbl .meta { visibility: hidden; } }
+@media (max-width: 640px) { .wgrid { grid-template-columns: minmax(0, 1fr); gap: 28px; } body.home .hero { margin-top: 36px; } body.home #work { margin-top: 48px; } .nav { gap: 14px !important; } }
+@media (prefers-reduced-motion: reduce) { .card.site .pic img, .card.site:is(:hover, :focus-visible) .pic img { transition: none; } .card.site:is(:hover, :focus-visible) .pic img { object-position: 50% 0; } }
