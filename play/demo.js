@@ -8,6 +8,9 @@
       if (e.isIntersecting) { if (!v.src) v.src = v.dataset.loop; v.play().catch(() => {}); } else v.pause();
     }), { threshold: .35 }).observe(v);
   });
+  // the film: one press starts it from the top, with sound
+  document.querySelectorAll('[data-film]').forEach((w) => { const v = w.querySelector('video'), l = w.querySelector('.cv-v'), b = w.querySelector('button');
+    b.addEventListener('click', () => { v.src = v.dataset.src; v.controls = true; w.classList.add('on'); if (l) { l.pause(); l.remove(); } v.play().catch(() => {}); v.focus({ preventScroll: true }); }); });
   const d = document.querySelector('[data-demo]'); if (!d) return;
   const f = d.querySelector('iframe'), cap = d.querySelector('[data-cap]'), note = d.querySelector('[data-note]'), pb = d.querySelector('[data-pause]'), bs = [...d.querySelectorAll('[data-flow]')];
   let flow = null, dur = {}, on = false, seen = false, ready = false, user = false, bar = null, ct = 0;
